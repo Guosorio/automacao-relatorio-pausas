@@ -1,0 +1,15 @@
+# Credenciais e configuracao local
+.env
+
+# Sessao do navegador (cookies, historico, login data)
+sessao_browser/
+
+# Arquivos baixados e backups com dados de agentes
+downloads/
+backup_excel/
+
+# Prints de erro e artefatos temporarios
+erro_*.png
+*.log
+__pycache__/
+*.py[cod]
