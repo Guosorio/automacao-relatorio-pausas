@@ -1,6 +1,6 @@
-# Automação Genesys Cloud — Relatório de Pausas
+# Automação de Relatório de Pausas
 
-Automação RPA em Python que acessa o **Genesys Cloud** com Playwright, exporta o relatório diário de pausas dos agentes em CSV e atualiza automaticamente a aba **Base** de uma planilha Excel que alimenta o dashboard.
+Automação RPA em Python que acessa a **plataforma de atendimento** com Playwright, exporta o relatório diário de pausas dos agentes em CSV e atualiza automaticamente a aba **Base** de uma planilha Excel que alimenta o dashboard.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-Chromium-2EAD33?logo=playwright&logoColor=white)
@@ -8,7 +8,7 @@ Automação RPA em Python que acessa o **Genesys Cloud** com Playwright, exporta
 
 ## O que o script faz
 
-1. Faz login no Genesys Cloud (Microsoft) usando Playwright, com perfil de navegador persistente e local.
+1. Faz login na plataforma de atendimento (Microsoft) usando Playwright, com perfil de navegador persistente e local.
 2. Abre o **Espaço de trabalho de análises**, seleciona a data alvo e solicita a exportação do relatório de pausas.
 3. Baixa o CSV em `downloads/` (layout `;`, 18 colunas, duração `HH:MM:SS`).
 4. Valida o cabeçalho e as linhas do CSV — se algo mudar, a planilha **não** é alterada.
@@ -19,16 +19,16 @@ Automação RPA em Python que acessa o **Genesys Cloud** com Playwright, exporta
 
 - Antes de `HORA_CORTE` (padrão **10h**): extrai o **dia anterior**.
 - A partir de `HORA_CORTE`: extrai o **dia atual**.
-- A data é ajustada no painel do Genesys pelas setas de navegação até o dia alvo.
+- A data é ajustada no painel da plataforma pelas setas de navegação até o dia alvo.
 
 ## Estrutura
 
 | Arquivo / pasta | Descrição |
 | --- | --- |
 | `auto.py` | Script principal (login, exportação, tratamento do CSV e atualização do Excel) |
-| `downloads/` | CSVs baixados do Genesys |
+| `downloads/` | CSVs baixados da plataforma |
 | `backup_excel/` | Cópias de segurança rotativas da planilha antes de cada atualização |
-| `sessao_browser/` | Pasta auxiliar de sessão do navegador (não deve ser versionada — veja abaixo) |
+| `sessao_browser/` | Pasta auxiliar de sessão do navegador (não versionada) |
 
 ## Requisitos
 
@@ -54,15 +54,15 @@ GENESYS_SENHA=sua_senha
 HEADLESS=0          # 1 para rodar sem interface visível
 HORA_CORTE=10       # antes dessa hora extrai ontem; a partir dela, hoje
 ABA_BASE=Base       # aba do Excel que recebe os dados
-EXCEL_PAUSAS=\\servidor\pasta\Pausas Vero - Outubro.xlsx
+EXCEL_PAUSAS=\\servidor\pasta\Relatorio de Pausas.xlsx
 ```
 
-> O local da sessão do Chromium é forçado para `%LOCALAPPDATA%\genesys_sessao_browser` (pasta local), pois o Chromium trava quando o perfil fica em pasta de rede.
+> O local da sessão do Chromium é forçado para uma pasta local do usuário, pois o Chromium trava quando o perfil fica em pasta de rede.
 
 ## Como usar
 
 ```bash
-# Fluxo completo: acessa o Genesys, baixa o CSV e atualiza o Excel
+# Fluxo completo: acessa a plataforma, baixa o CSV e atualiza o Excel
 python auto.py
 
 # Apenas atualiza o Excel com o CSV mais recente de downloads/
